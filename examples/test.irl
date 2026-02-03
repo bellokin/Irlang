@@ -1,0 +1,22 @@
+let x = 10
+let greeting = "Hello"
+let z = 50
+
+print greeting + z
+
+print "What is your name?"
+let name = input()
+print "Hello " + name
+
+print "How old are you?"
+let age = input()
+print "Next year you will be " + age + " And your name is: " + name
+
+# Example with if/else if/else and braces
+if x == 10 {
+    print "x equal 10"
+} else if x > 5 {
+    print "x is bigger than 5"
+} else {
+    print "x is 5 or smaller"
+}

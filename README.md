@@ -1,55 +1,46 @@
-You write code
-   ↓
-Lexer breaks it into words
-   ↓
-Parser understands grammar
-   ↓
-AST describes meaning
-   ↓
-Interpreter executes
-   ↓
-Output appears
+🧠 Irlang
 
- 
-
-# 🧠 Irlang
-
-**Irlang** is a tiny interpreted programming language written in **Python**, built from scratch for learning how programming languages work internally.
+Irlang is a programming language designed to blend readability with an enterprise perspective. Being Python-originated, it has the potential to fit well for embedded systems, web, and general-purpose applications while keeping the syntax simple and approachable.
 
 It supports:
 
-* Variables (`let`)
-* Math expressions
-* Printing output
-* A file runner
-* A REPL (interactive shell)
+Variables (let)
 
-This project is **educational**, not production-ready.
+Math expressions (+ - * /)
 
----
+Comparison operators (==, !=, <, >, <=, >=)
 
-## 🚀 Example Irlang Code
+Printing output
 
-```irlang
+If / else if / else with {} braces
+
+A file runner
+
+A REPL (interactive shell)
+
+This project is educational, yet oriented toward practical concepts.
+
+🚀 Example Irlang Code
 let x = 5
 let y = 10
 print x + y * 2
-```
+
+if x > 10 {
+    print "x is bigger than 10"
+} else if x > 5 {
+    print "x is bigger than 5"
+} else {
+    print "x is 5 or smaller"
+}
+
 
 Output:
 
-```text
 25
-```
+x is 5 or smaller
 
----
-
-## 🧩 How Irlang Works (Big Picture)
-
-Irlang runs your code in **four steps**:
-
-```
-Source Code (.irl)
+🧩 How Irlang Works (Big Picture)
+You write code
    ↓
 Lexer        → breaks text into tokens
    ↓
@@ -58,15 +49,10 @@ Parser       → understands grammar & structure
 AST          → tree that represents meaning
    ↓
 Interpreter  → executes the code
-```
+   ↓
+Output appears
 
-Each step lives in its own file.
-
----
-
-## 📁 Project Structure
-
-```text
+📁 Project Structure
 irlang/
 ├─ src/
 │  ├─ tokens.py        # defines token types (NUMBER, LET, PLUS, etc)
@@ -79,207 +65,123 @@ irlang/
 ├─ examples/
 │  └─ test.irl
 └─ README.md
-```
 
----
+📄 File-by-File Explanation (Simple)
+tokens.py
 
-## 📄 File-by-File Explanation (Simple)
+Defines all token types, e.g., NUMBER, IDENT, LET, PLUS, GT, EQ, EOF, IF, ELSE, ELIF.
 
-### `tokens.py`
+lexer.py
 
-Defines **what kinds of things exist** in the language.
+Reads raw text character by character and turns it into tokens.
 
-Examples:
+Supports:
 
-* NUMBER
-* IDENT
-* LET
-* PLUS
-* EOF
+Arithmetic operators (+ - * /)
 
-Think of this as the **dictionary** of Irlang.
+Comparisons (== != < > <= >=)
 
----
+Braces for code blocks { }
 
-### `lexer.py`
+Comments (#)
 
-Reads raw text **character by character** and turns it into tokens.
+parser.py
 
-Example:
+Converts tokens into an AST (Abstract Syntax Tree).
 
-```text
-let x = 5 + 3
-```
+Supports:
 
-Becomes:
+Operator precedence
 
-```text
-LET IDENT(x) EQUAL NUMBER(5) PLUS NUMBER(3)
-```
+if / elif / else with braces {}
 
-The lexer does **not** understand meaning — only patterns.
+Expressions and assignments
 
----
+ast_nodes.py
 
-### `parser.py`
+Defines the nodes used in the AST:
 
-Takes tokens and understands **grammar and structure**.
+Number(5)
 
-It builds an **AST (Abstract Syntax Tree)** that represents what the code *means*.
+BinaryOp(left, op, right)
 
-Example:
+Let(name, expr)
 
-```text
-x + 5 * 2
-```
+Print(expr)
 
-Becomes:
+If(condition, body, elifs, else_body)
 
-```
-BinaryOp
- ├─ x
- └─ (5 * 2)
-```
+These nodes represent meaning, not execution.
 
----
+interpreter.py
 
-### `ast_nodes.py`
+Walks the AST and executes it:
 
-Defines the **shapes of meaning** used by the parser.
+Stores variables
 
-Examples:
+Performs math and comparisons
 
-* `Number(5)`
-* `BinaryOp(left, op, right)`
-* `Let(name, expr)`
-* `Print(expr)`
+Handles if / elif / else blocks
 
-These nodes **do nothing by themselves**.
+Prints output
 
----
+main.py
 
-### `interpreter.py`
+Entry point for running .irl files:
 
-Walks through the AST and **executes it**.
+py src/main.py examples/test.irl
 
-Responsibilities:
+repl.py
 
-* Stores variables
-* Performs math
-* Prints output
-* Throws runtime errors
+Interactive mode (Read–Eval–Print Loop):
 
-This is where the program actually *runs*.
+py src/repl.py
 
----
-
-### `main.py`
-
-The **entry point** for running `.irl` files.
-
-It connects everything:
-
-1. Reads file
-2. Runs lexer
-3. Runs parser
-4. Runs interpreter
-
-Run with:
-
-```bash
-python src/main.py examples/test.irl
-```
-
----
-
-### `repl.py`
-
-Interactive mode (Read–Eval–Print Loop).
-
-Run with:
-
-```bash
-python src/repl.py
-```
 
 Example:
 
-```text
 irlang> let x = 10
 irlang> print x + 5
 15
-```
 
----
+✅ Current Features
 
-## 🧠 Language Grammar (Simplified)
+Variables (let)
 
-```text
-statement  → letStmt | printStmt | expression
-letStmt    → "let" IDENT "=" expression
-printStmt  → "print" expression
+Arithmetic (+ - * /)
 
-expression → term ((+ | -) term)*
-term       → factor ((* | /) factor)*
-factor     → NUMBER | IDENT | "(" expression ")"
-```
+Comparison operators (==, !=, <, >, <=, >=)
 
----
+If / elif / else with {} braces
 
-## ✅ Current Features
+Print statement
 
-* Variables (`let`)
-* Arithmetic (`+ - * /`)
-* Operator precedence
-* Print statement
-* Comments (`#`)
-* REPL
-* File execution
+Comments (#)
 
----
+REPL
 
-## ❌ Not Yet Supported
+File execution
 
-* Strings
-* If statements
-* Loops
-* Functions
-* Types
+🎯 Why This Project Exists
 
-(These are planned.)
+For learning and experimentation:
 
----
+Understanding how interpreters work internally
 
-## 🎯 Why This Project Exists
+Exploring AST creation and traversal
 
-This project is for:
+Writing a small but structured programming language
 
-* Understanding how Python works internally
-* Learning interpreters & compilers
-* Demystifying programming languages
-* Flexing small-brain-to-big-brain growth 😤
+Bridging readability with enterprise-style design
 
----
+🛠️ Requirements
 
-## 🛠️ Requirements
+Python 3.10+
 
-* Python 3.10+
-* No external libraries
+No external libraries
 
----
+📌 Status
 
-## 📌 Status
-
-**Working MVP**
+Working MVP
 Lexer ✔ Parser ✔ Interpreter ✔
-
----
-
-If you want, next we can:
-
-* Add strings
-* Add `if`
-* Visualize the AST
-* Turn `irlang` into a global CLI command
-
-Just say the word 👊
+If / elif / else ✔ Comparison operators ✔
